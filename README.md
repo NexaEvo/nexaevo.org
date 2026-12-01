@@ -54,6 +54,19 @@ python3 -m http.server 8080
 
 ## Hosting
 
-Hosting moved to `77.216.162.159`. The deploy section is being rewritten for
-the new host; `deploy.sh` and `nginx/` still describe the previous setup and
-were not changed on this branch.
+Hosted on April's server (`77.216.162.159`) behind nginx since 2026-12-01.
+The previous host (`37.60.226.153`) no longer serves the site.
+
+- Checkout: `/root/NexaEvo/nexaevo.org`.
+- Web root: `/var/www/nexaevo.org`, published by `./deploy.sh [branch]`
+  (fetch, checkout, fast-forward pull, rsync; default branch `main`).
+- nginx: `nginx/nexaevo.org.conf` -> `/etc/nginx/sites-available/nexaevo.org`
+  (HTTP and `www` redirect to `https://nexaevo.org`);
+  `nginx/00-default-deny.conf` drops requests for any other name, including TLS
+  handshakes to the bare IP.
+- TLS: Let's Encrypt via certbot DNS-01 (`dns-cloudflare` plugin, credentials in
+  `/root/.secrets/cloudflare.ini`), renewed by `certbot.timer`; a deploy hook
+  reloads nginx.
+- DNS: Cloudflare zone `nexaevo.org`, A records for `@` and `www` -> `77.216.162.159`,
+  proxy off. The Cloudflare API token only works from this server's IPv4, so
+  `/etc/gai.conf` prefers IPv4 for outgoing connections.
