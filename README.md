@@ -1,40 +1,72 @@
 # nexaevo.org
 
-Landing page for **NexaEvo** — research and development of predictive
-maintenance for production lines, combining IoT sensors and AI.
+Introduction page for **NexaEvo**, an independent game studio (tổ chức làm game
+độc lập) in Ho Chi Minh City. The first project is in development and is not
+announced yet, so the page names no game, genre, platform or date.
 
-Static site: one `index.html` with inline CSS/JS, a favicon and a social
-preview image. No build step.
+Static site, no build step: `index.html`, `site.css` (the page), `tokens.css`
+(colours, type, spacing, the `@font-face` rules) and `base.css` (shared base
+rules). Plain JavaScript inside `index.html` handles the language toggle and the
+header that steps aside on scroll; with scripting off the Vietnamese page is
+complete and the toggle is hidden.
 
 ## Content
 
-- Vietnamese by default, English via the VI/EN toggle (also picked from the
-  browser language on first visit; the choice is remembered).
-- The hero chart is an **illustration** of how an alert works, not real data,
-  and says so on the page.
-- Contact: `hphung10499@gmail.com` (mailto links).
+- Vietnamese by default, full English through the VI/EN toggle (also picked from
+  the browser language on first visit, `?lang=vi|en` forces one; the choice is
+  remembered in `localStorage` under `nexaevo.lang`). Every visible string, the
+  `<title>`, the meta description, `alt` and `aria-label` texts and `html lang`
+  switch together. English strings live in the `EN` object at the end of
+  `index.html`; Vietnamese is the markup itself.
+- Sections: hero (logo, headline, contact actions), who NexaEvo is, which game
+  (not announced yet), four principles that will not change, who should get in
+  touch, footer.
+- Contact: `hphung10499@gmail.com` (mailto) and `0964 013 606`
+  (`tel:+84964013606`). Ho Chi Minh City, Vietnam.
+- No invented figures, quotes, logos, team members or awards; no trackers, no
+  third-party requests.
+- `og-game.png` (1200 x 630) is the social preview, rendered in headless Chrome
+  from the page's own tokens, fonts and logo.
+- JSON-LD: one `Organization` (name, url, logo, email, telephone, address).
+
+## Design
+
+Dark warm-black ground, one ember signal colour with an acid second ink for
+focus rings and the press shadow on buttons, the logo shown on a static
+scanline screen in the hero. Display face Bungee, text face Chivo, both
+self-hosted from `fonts/` under the SIL Open Font License (`fonts/OFL-*.txt`),
+split by Google Fonts' unicode ranges so the Vietnamese subset loads only when
+needed. Respects `prefers-reduced-motion`; no horizontal scroll from 320 px up.
+
+## Kept from the old site
+
+`papers/alarm-policy-sensitivity/` (the old research preprint page, with
+`og-research-2.png`, `assets/alarm-policy-p1.webp`) stays so the DOI link keeps
+resolving. It is not linked from the home page and is no longer in
+`sitemap.xml`.
 
 ## Local preview
 
 ```bash
 python3 -m http.server 8080
-# open http://localhost:8080
+# open http://localhost:8080  (or http://localhost:8080/?lang=en)
 ```
 
-Append `?frame=end` to render the hero chart in its final (alert) state
-without animation — used for screenshots.
+## Hosting
 
-## Deploy
+Hosted on April's server (`77.216.162.159`) behind nginx since 2026-12-01.
+The previous host (`37.60.226.153`) no longer serves the site.
 
-Hosted on the Hermes host (`37.60.226.153`) behind nginx since 2026-11-15. The previous
-shared server (`194.233.82.190`) was retired.
-
-- Checkout: `/root/NexaEvo/nexaevo.org` (NexaEvo code lives under `/root/NexaEvo/`,
-  never alongside Eranin projects).
-- Web root: `/var/www/nexaevo.org`, published by `./deploy.sh` (pull + rsync).
-- nginx site: `nginx/nexaevo.org.conf` -> `/etc/nginx/sites-available/nexaevo.org`;
-  `nginx/00-default-deny.conf` closes requests for any other name (bare IP scans).
-- TLS: Let's Encrypt via `certbot --nginx` (certificate `nexaevo.org`, both names),
-  renewed by `certbot.timer`.
-- DNS: Cloudflare zone `nexaevo.org` (NexaEvo's own Cloudflare account), A records
-  for `@` and `www`, proxy off so HTTP-01 renewals reach the origin.
+- Checkout: `/root/NexaEvo/nexaevo.org`.
+- Web root: `/var/www/nexaevo.org`, published by `./deploy.sh [branch]`
+  (fetch, checkout, fast-forward pull, rsync; default branch `main`).
+- nginx: `nginx/nexaevo.org.conf` -> `/etc/nginx/sites-available/nexaevo.org`
+  (HTTP and `www` redirect to `https://nexaevo.org`);
+  `nginx/00-default-deny.conf` drops requests for any other name, including TLS
+  handshakes to the bare IP.
+- TLS: Let's Encrypt via certbot DNS-01 (`dns-cloudflare` plugin, credentials in
+  `/root/.secrets/cloudflare.ini`), renewed by `certbot.timer`; a deploy hook
+  reloads nginx.
+- DNS: Cloudflare zone `nexaevo.org`, A records for `@` and `www` -> `77.216.162.159`,
+  proxy off. The Cloudflare API token only works from this server's IPv4, so
+  `/etc/gai.conf` prefers IPv4 for outgoing connections.
