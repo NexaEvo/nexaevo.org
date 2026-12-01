@@ -3,561 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexaEvo — Tổ chức nghiên cứu cá nhân của Nguyễn Hoàng Phụng</title>
-<meta name="description" content="NexaEvo là tổ chức nghiên cứu cá nhân của Nguyễn Hoàng Phụng về AI và IoT cho bảo trì công nghiệp: cảnh báo sớm sự cố trên dây chuyền sản xuất, bắt đầu từ bằng chứng.">
-<meta property="og:title" content="NexaEvo — Tổ chức nghiên cứu cá nhân của Nguyễn Hoàng Phụng">
-<meta property="og:description" content="Nghiên cứu AI và IoT cho bảo trì công nghiệp: cảnh báo sớm cho dây chuyền sản xuất, bắt đầu từ bằng chứng.">
+<title>NexaEvo, tổ chức làm game độc lập ở TP. Hồ Chí Minh</title>
+<meta name="description" content="NexaEvo là tổ chức làm game độc lập ở TP. Hồ Chí Minh. Dự án đầu tiên đang được phát triển và sẽ được công bố sau.">
+<link rel="canonical" href="https://nexaevo.org/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NexaEvo">
 <meta property="og:url" content="https://nexaevo.org/">
-<meta property="og:image" content="https://nexaevo.org/og-research-2.png">
+<meta property="og:title" content="NexaEvo, tổ chức làm game độc lập">
+<meta property="og:description" content="Game thắng bằng suy nghĩ. Một tổ chức làm game độc lập ở TP. Hồ Chí Minh; dự án đầu tiên đang được phát triển.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://nexaevo.org/og-game.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo NexaEvo trên nền đen, cạnh dòng chữ Game thắng bằng suy nghĩ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://nexaevo.org/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nexaevo.org/#org","name":"NexaEvo","description":"Personal research organisation of Nguyen Hoang Phung on AI and IoT for industrial maintenance.","url":"https://nexaevo.org/","logo":"https://nexaevo.org/logo-512.png","email":"hphung10499@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"founder":{"@id":"https://nexaevo.org/#phung"}},{"@type":"Person","@id":"https://nexaevo.org/#phung","name":"Nguyễn Hoàng Phụng","alternateName":"Nguyen Hoang Phung","jobTitle":"Founder and lead researcher, NexaEvo","email":"hphung10499@gmail.com","url":"https://nexaevo.org/#about","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ho Chi Minh City University of Technology (HCMUT)"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"MBA (in progress, since 2026)","recognizedBy":{"@type":"CollegeOrUniversity","name":"Illinois Institute of Technology"}},"knowsAbout":["Site reliability engineering","DevOps","Cloud infrastructure","Kubernetes","Observability","Industrial IoT","Predictive maintenance","Retrieval-augmented generation"],"award":["TopDev Challenge 2020 — first place, final round","Bronze medal — 22nd April 30th Mathematics Olympiad"],"worksFor":{"@id":"https://nexaevo.org/#org"}},{"@type":"ScholarlyArticle","headline":"Alarm-Policy Sensitivity in Bearing Endpoint Warning: A Conveyor-Motivated Dataset Audit","author":{"@id":"https://nexaevo.org/#phung"},"datePublished":"2026-10-03","version":"1.0.0","identifier":"https://doi.org/10.5281/zenodo.23117996","url":"https://zenodo.org/records/23117996","sameAs":"https://doi.org/10.5281/zenodo.23117996","license":"https://creativecommons.org/licenses/by/4.0/","publisher":{"@type":"Organization","name":"Zenodo"},"isPartOf":{"@id":"https://nexaevo.org/#org"}}]}</script>
-<meta name="theme-color" content="#F6F5F0">
+<meta name="theme-color" content="#0f0a07">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#F6F5F0;
-    --white:#FFFFFF;
-    --ink:#16181D;
-    --ink-2:#3D414A;
-    --muted:#6B6F78;
-    --line:#DAD7CD;
-    --line-strong:#16181D;
-    --accent:#C2410C;
-    --max:1160px;
-    --sans:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
-    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:72px}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-  .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  h1,h2,h3{margin:0;text-wrap:balance}
-  h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
-  h3{font-weight:600;letter-spacing:-.01em}
-  p{margin:0;text-wrap:pretty}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-  /* header */
-  header{position:sticky;top:0;z-index:10;background:rgba(246,245,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
-  .brand img{width:30px;height:30px}
-  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
-  .nav-links a{text-decoration:none;color:var(--ink-2)}
-  .nav-links a:hover{color:var(--ink)}
-  .lang{display:inline-flex;border:1px solid var(--line-strong)}
-  .lang button{border:0;background:transparent;font:500 12.5px var(--mono);padding:0 11px;cursor:pointer;color:var(--ink-2);min-height:32px}
-  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-
-  /* hero */
-  .hero-band{border-bottom:1px solid var(--line)}
-  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
-  .hero-main{padding:88px 56px 80px 0}
-  .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.08;margin:20px 0 24px}
-  .hero h1 em{font-style:italic;color:var(--accent)}
-  @media (min-width:721px){.hero h1 em{white-space:nowrap}}
-  .lede{font-size:19px;color:var(--ink-2);max-width:34em}
-  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-  .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink)}
-  .btn-primary{background:var(--ink);color:#fff}
-  .btn-primary:hover{background:#000}
-  .btn-ghost:hover{background:var(--white)}
-  .latest{border-left:1px solid var(--line);padding:88px 0 80px 40px;display:flex;flex-direction:column;gap:18px}
-  .latest a.paper{display:block;text-decoration:none}
-  .latest .thumb{border:1px solid var(--line);background:var(--white);aspect-ratio:935/760;overflow:hidden}
-  .latest .thumb img{width:100%;height:auto}
-  .latest a.paper:hover .thumb{border-color:var(--ink)}
-  .latest h3{font-family:var(--serif);font-size:19px;line-height:1.3;font-weight:600;margin-top:14px}
-  .latest .meta{font-size:14px;color:var(--muted);margin-top:8px}
-  .arrow{color:var(--accent);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start}
-
-  /* sections */
-  section{padding:88px 0;border-bottom:1px solid var(--line)}
-  .sec-head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;margin-bottom:52px}
-  .sec-head h2{font-size:clamp(28px,3.3vw,40px);line-height:1.18;max-width:22em}
-  .sec-head p{margin-top:16px;color:var(--ink-2);max-width:40em}
-
-  /* questions strip */
-  .questions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
-  .questions > div{padding:22px 24px 26px 0}
-  .questions > div + div{padding-left:24px;border-left:1px solid var(--line)}
-  .questions h3{font-size:17px;margin:8px 0 6px}
-  .questions p{color:var(--ink-2);font-size:16px}
-  .sub{margin:60px 0 0}
-  .sub > .mono{margin-bottom:18px}
-  .hyp{border-top:1px solid var(--line-strong)}
-  .hyp-row{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.6fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
-  .hyp-row .mono{padding-top:3px;color:var(--accent)}
-  .hyp-row h3{font-size:18px}
-  .hyp-row p{color:var(--ink-2);font-size:16px}
-  .footnote{margin-top:18px;font-size:15px;color:var(--muted)}
-
-  /* publication */
-  .pub{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
-  .pub-title{font-family:var(--serif);font-size:clamp(22px,2.2vw,27px);line-height:1.3;font-weight:600;margin:12px 0 10px}
-  .pub-title a{text-decoration:none}
-  .pub-title a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-  .byline{font-size:15px;color:var(--muted)}
-  .pub-summary{margin-top:22px;color:var(--ink-2)}
-  .facts{margin-top:34px;border-top:1px solid var(--line-strong)}
-  .fact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-  .fact b{font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:600;white-space:nowrap}
-  .fact p{color:var(--ink-2);font-size:16px}
-  .pub-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-  .figure{border:1px solid var(--line);background:var(--white);padding:26px 26px 22px}
-  .figure .mono{display:block;margin-bottom:16px}
-  .pairs{display:grid;gap:16px}
-  .pair-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;margin-bottom:6px}
-  .pair-row{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;white-space:nowrap;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);margin-top:5px}
-  .pair-row b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink);text-align:right}
-  .cells{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
-  .cells i{display:block;aspect-ratio:1;background:#E9E7E0}
-  .cells i.on{background:var(--accent)}
-  .cells.soft i.on{background:#F2B79A}
-  .figure .read{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--line)}
-  .figure .read div{padding:14px 0 0}
-  .figure .read div + div{padding-left:18px;border-left:1px solid var(--line)}
-  .figure .read b{display:block;font-family:var(--serif);font-size:26px;line-height:1.15}
-  .figure .read span{font-size:14px;color:var(--muted)}
-  .figure figcaption{margin-top:16px;font-size:13.5px;color:var(--muted)}
-
-  /* method */
-  .gates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line-strong)}
-  .gate{padding:20px 18px 24px 0}
-  .gate + .gate{padding-left:18px;border-left:1px solid var(--line)}
-  .gate .mono{color:var(--accent)}
-  .gate h3{font-size:17px;margin:8px 0 8px}
-  .gate p{font-size:15px;color:var(--ink-2)}
-  .measure{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-  .measure p{font-family:var(--serif);font-size:clamp(21px,2.1vw,26px);line-height:1.4;max-width:28em}
-
-  /* profile */
-  .profile{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:56px;border-top:1px solid var(--line-strong);padding-top:30px}
-  .profile .id{position:sticky;top:96px;align-self:start}
-  .profile .id h3{font-family:var(--serif);font-size:34px;line-height:1.15}
-  .role{margin-top:8px;color:var(--accent);font-weight:600}
-  .tagline{margin-top:6px;color:var(--ink-2);font-size:15.5px}
-  .idfacts{margin:26px 0 0;border-top:1px solid var(--line)}
-  .idfacts > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-  .idfacts dt{padding-top:2px}
-  .idfacts dd{margin:0}
-  .edu{display:block}
-  .edu + .edu{margin-top:6px}
-  .bio p{color:var(--ink-2)}
-  .bio p + p{margin-top:14px}
-  .block{margin-top:44px}
-  .block-label{display:block;margin-bottom:12px}
-  .xp{border-top:1px solid var(--line-strong)}
-  .xp-row{display:grid;grid-template-columns:136px minmax(0,1fr);gap:22px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px;white-space:nowrap}
-  .xp-row h4{margin:0;font-size:16.5px;font-weight:600;line-height:1.45}
-  .xp-row h4 span{font-weight:400;color:var(--muted)}
-  .xp-row p{margin-top:4px;font-size:15.5px;color:var(--ink-2)}
-  .skills{border-top:1px solid var(--line-strong)}
-  .sk{display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-  .sk span{color:var(--ink-2)}
-  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-  .list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line-strong)}
-  .list li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .list li span{color:var(--muted);font-family:var(--mono);font-size:12.5px;white-space:nowrap;padding-top:2px}
-  .who{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2);text-decoration:none;max-width:34em}
-  .who b{color:var(--ink);font-weight:600}
-  .who:hover b{text-decoration:underline;text-underline-offset:4px}
-
-  /* collaborate */
-  .collab{border-top:1px solid var(--line-strong)}
-  .c-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:22px 0;border-bottom:1px solid var(--line)}
-  .c-row h3{font-size:18px}
-  .c-row p{color:var(--ink-2)}
-  .mail-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:44px}
-  .mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px;word-break:break-all}
-  .mail:hover{color:var(--accent)}
-  footer{padding:26px 0 44px}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-
-  @media (max-width:1020px){
-    .hero{grid-template-columns:1fr}
-    .hero-main{padding:64px 0 48px}
-    .latest{border-left:0;border-top:1px solid var(--line);padding:36px 0 56px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:28px;align-content:start}
-    .latest > .mono{grid-column:1 / -1}
-    .latest a.paper{display:contents}
-    .latest .thumb{grid-row:2 / span 3}
-    .latest h3{margin-top:0}
-    .sec-head,.measure,.c-row{grid-template-columns:1fr;gap:12px}
-    .pub,.profile{grid-template-columns:1fr;gap:40px}
-    .profile .id{position:static}
-    .gates{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .gate:nth-child(4){padding-left:0;border-left:0}
-    .gate:nth-child(n+4){border-top:1px solid var(--line)}
-    .questions{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .questions > div:nth-child(3){padding-left:0;border-left:0}
-    .questions > div:nth-child(n+3){border-top:1px solid var(--line)}
-  }
-  @media (max-width:720px){
-    body{font-size:16px}
-    .wrap{padding:0 20px}
-    .nav-links a{display:none}
-    section{padding:60px 0}
-    .sec-head{margin-bottom:36px}
-    .latest{grid-template-columns:110px minmax(0,1fr);column-gap:18px}
-    .latest h3{font-size:17px}
-    .questions,.gates{grid-template-columns:1fr}
-    .questions > div,.questions > div + div,.gate,.gate + .gate{padding:18px 0;border-left:0}
-    .questions > div + div,.gate + .gate{border-top:1px solid var(--line)}
-    .hyp-row{grid-template-columns:48px minmax(0,1fr);gap:4px 14px}
-    .hyp-row p{grid-column:2}
-    .fact{grid-template-columns:1fr;gap:4px}
-    .figure{padding:20px 16px 18px}
-    .xp-row,.sk{grid-template-columns:1fr;gap:2px}
-    .two{grid-template-columns:1fr;gap:44px}
-    .profile .id h3{font-size:30px}
-  }
-</style>
+<link rel="preload" href="fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chivo-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bungee-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bungee-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=2026-12-01">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://nexaevo.org/#org","name":"NexaEvo","description":"Independent game studio in Ho Chi Minh City, Vietnam, making original games. The first project is in development.","url":"https://nexaevo.org/","logo":"https://nexaevo.org/logo-512.png","email":"hphung10499@gmail.com","telephone":"+84964013606","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"}}</script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="NexaEvo">
-      <img src="logo-64.png" width="30" height="30" alt="">
-      NexaEvo
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#about" data-i18n="nav.about">Về Phụng</a>
-      <a href="#research" data-i18n="nav.research">Nghiên cứu</a>
-      <a href="#publications" data-i18n="nav.pub">Công bố</a>
-      <a href="#method" data-i18n="nav.method">Cách làm</a>
-      <a href="#collaborate" data-i18n="nav.collab">Hợp tác</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="vi" aria-pressed="true">VI</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
+<a class="skip" href="#main" data-i18n="skip">Bỏ qua phần điều hướng</a>
+
+<div class="banner">
+  <div class="container banner__in">
+    <p><span data-i18n="banner.text">Muốn cùng làm game với NexaEvo?</span> <a href="#lien-he" data-i18n="banner.link">Xem cách liên hệ</a></p>
+  </div>
+</div>
+
+<header class="bar" data-bar>
+  <div class="container bar__in">
+    <a class="brand" href="#top" aria-label="NexaEvo, về đầu trang" data-i18n-aria="brand.aria"><img src="logo-64.png" width="64" height="64" alt=""><span>NexaEvo</span></a>
+    <nav aria-label="Điều hướng chính" data-i18n-aria="nav.aria">
+      <ul class="bar__links">
+        <li><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a></li>
+        <li><a href="#nguyen-tac" data-i18n="nav.rules">Nguyên tắc</a></li>
+      </ul>
     </nav>
+    <a class="btn btn--quiet btn--small" href="#lien-he" data-i18n="nav.contact">Liên hệ</a>
+    <div class="lang" role="group" aria-label="Ngôn ngữ" data-i18n-aria="lang.aria">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
-<main id="top">
-  <div class="hero-band"><div class="wrap hero">
-    <div class="hero-main">
-      <div class="mono" data-i18n="hero.eyebrow">Tổ chức nghiên cứu cá nhân · TP. Hồ Chí Minh</div>
-      <h1 data-i18n-html="hero.title">Cảnh báo sớm cho dây&nbsp;chuyền sản xuất, <em>bắt đầu từ bằng chứng.</em></h1>
-      <p class="lede" data-i18n="hero.lede">NexaEvo là tổ chức nghiên cứu cá nhân của Nguyễn Hoàng Phụng về AI và IoT cho bảo trì công nghiệp. Mỗi kết quả ghi rõ dữ liệu đã dùng, cách đo và giới hạn của nó.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#publications" data-i18n="hero.cta1">Đọc công bố mới nhất</a>
-        <a class="btn btn-ghost" href="#collaborate" data-i18n="hero.cta2">Hợp tác nghiên cứu</a>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container grid hero__grid">
+      <div class="screen crt">
+        <img src="logo-512.png" width="512" height="512" alt="Logo NexaEvo: chữ N trắng lớn, dòng chữ NexaEvo chạy ngang qua" data-i18n-alt="hero.alt" fetchpriority="high">
       </div>
-      <a class="who" href="#about"><b>Nguyễn Hoàng Phụng</b><span data-i18n="who">Người sáng lập · Nghiên cứu chính · Kỹ sư DevOps/SRE và IoT</span></a>
-    </div>
-    <aside class="latest" aria-labelledby="latest-title">
-      <div class="mono" data-i18n="latest.label">Công bố mới nhất</div>
-      <a class="paper" href="papers/alarm-policy-sensitivity/">
-        <div class="thumb"><img src="assets/alarm-policy-p1.webp" width="935" height="1210" alt="Trang đầu bài preprint trên Zenodo" data-i18n-alt="latest.alt"></div>
-        <h3 id="latest-title">Alarm-Policy Sensitivity in Bearing Endpoint Warning</h3>
-        <p class="meta" data-i18n="latest.meta">Preprint · Zenodo · 03/10/2026</p>
-      </a>
-      <a class="arrow" href="https://zenodo.org/records/23117996" data-i18n="latest.pdf">Đọc trên Zenodo →</a>
-    </aside>
-  </div></div>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="mono" data-i18n="p.label">01 — Người nghiên cứu</div>
-        <div>
-          <h2 data-i18n="p.title">NexaEvo là tổ chức nghiên cứu cá nhân của Nguyễn Hoàng Phụng.</h2>
-          <p data-i18n="p.lede">Phụng chọn câu hỏi nghiên cứu, kiểm chứng kết quả và đứng tên các bài viết. Hướng nghiên cứu đến từ kinh nghiệm vận hành hệ thống thật.</p>
-        </div>
-      </div>
-      <div class="profile">
-        <div class="id">
-          <h3>Nguyễn Hoàng Phụng</h3>
-          <p class="role" data-i18n="p.role">Người sáng lập · Nghiên cứu chính</p>
-          <p class="tagline">DevOps / SRE · Cloud · Enterprise AI · IoT</p>
-          <dl class="idfacts">
-            <div><dt class="mono" data-i18n="p.loc.l">Nơi ở</dt><dd data-i18n="p.loc">TP. Hồ Chí Minh, Việt Nam</dd></div>
-            <div><dt class="mono">Email</dt><dd><a href="mailto:hphung10499@gmail.com">hphung10499@gmail.com</a></dd></div>
-            <div><dt class="mono" data-i18n="p.edu.l">Học vấn</dt><dd data-i18n-html="p.edu"><span class="edu">MBA, Illinois Institute of Technology (Illinois Tech) (2026 – nay)</span><span class="edu">Kỹ sư Điện – Điện tử – Viễn thông, Trường Đại học Bách khoa TP.HCM (2017–2023)</span></dd></div>
-            <div><dt class="mono" data-i18n="p.lang.l">Ngoại ngữ</dt><dd data-i18n="p.lang">Tiếng Nhật JLPT N4</dd></div>
-            <div><dt class="mono" data-i18n="p.int.l">Ngoài giờ</dt><dd data-i18n="p.int">Piano, violin, ký họa chân dung, cầu lông, bắn cung, chụp ảnh macro</dd></div>
-          </dl>
-        </div>
-        <div>
-          <div class="bio">
-            <p data-i18n="p.bio1">Phụng có hơn 5 năm vận hành hệ thống production: giám sát, cảnh báo, trực sự cố và đo độ tin cậy. Anh đã làm với hệ thống ngân hàng, hạ tầng AWS và GCP, và nền tảng AI cho doanh nghiệp.</p>
-            <p data-i18n="p.bio2">Anh bắt đầu sự nghiệp là kỹ sư nhúng, làm thiết bị IoT và cảm biến cho nhà thông minh. NexaEvo ghép hai kinh nghiệm này: đưa cách cảnh báo sớm của hệ thống phần mềm vào máy móc thật.</p>
-          </div>
-          <div class="block">
-            <span class="mono block-label" data-i18n="p.xp.l">Kinh nghiệm</span>
-            <div class="xp">
-              <div class="xp-row"><span class="when" data-i18n="x1.d">06/2026 – nay</span><div><h4>Quaveo <span>· Enterprise AI &amp; Agent DevOps</span></h4><p data-i18n="x1">Vận hành nền tảng Gemini Enterprise cho hơn 1.000 người dùng thí điểm: giám sát, bảo mật, quản trị AI và phát triển agent riêng. Báo cáo hằng tuần cho lãnh đạo về mức dùng, hiệu quả và rủi ro.</p></div></div>
-              <div class="xp-row"><span class="when">10/2025 – 05/2026</span><div><h4>base2services <span>· DevOps, Maintenance &amp; Support</span></h4><p data-i18n="x2">Dịch vụ DevOps và AWS cho nhiều khách hàng: giám sát, xử lý sự cố, vá hệ thống và hỗ trợ phát hành. Tối ưu bảo mật và chi phí đám mây.</p></div></div>
-              <div class="xp-row"><span class="when">02/2025 – 09/2025</span><div><h4>CIMB Bank <span>· Assistant Manager, DevOps, Maintenance &amp; Support</span></h4><p data-i18n="x3">Vận hành hệ thống ngân hàng: quản lý thẻ, giao dịch, KYC, khoản vay và thanh toán. Trực sự cố 24/7 và theo dõi các tác vụ chạy đêm.</p></div></div>
-              <div class="xp-row"><span class="when">01/2021 – 01/2025</span><div><h4>FPT Software <span>· DevOps Engineer &amp; SRE</span></h4><p data-i18n="x4">Dẫn dắt và hỗ trợ chuyển hạ tầng lên GCP. Xây SLI/SLO, quy trình trực sự cố và postmortem. Phát triển dịch vụ Java Spring Boot và Node.js cho nền tảng B2C, B2B.</p></div></div>
-              <div class="xp-row"><span class="when">05/2018 – 12/2020</span><div><h4>PIE Labs / BKSTEK <span>· Embedded Engineer</span></h4><p data-i18n="x5">Thiết bị IoT và nhà thông minh: firmware C/C++, MQTT, Node-RED trên Raspberry Pi, ứng dụng Flutter và OpenHAB.</p></div></div>
-            </div>
-          </div>
-          <div class="block">
-            <span class="mono block-label" data-i18n="p.sk.l">Kỹ năng chính</span>
-            <div class="skills">
-              <div class="sk"><b data-i18n="s1.l">Đám mây &amp; hạ tầng</b><span>GCP, AWS, Azure · Kubernetes (GKE, EKS), Docker · Terraform, Helm, Ansible, Argo CD</span></div>
-              <div class="sk"><b data-i18n="s2.l">Giám sát</b><span>Prometheus, Grafana, Loki, Tempo, OpenTelemetry · ELK, OpenSearch, New Relic, Dynatrace</span></div>
-              <div class="sk"><b data-i18n="s3.l">Dữ liệu &amp; thông điệp</b><span>PostgreSQL, MySQL, MongoDB, Redis · Kafka, RabbitMQ, MQTT, Pub/Sub</span></div>
-              <div class="sk"><b>AI</b><span data-i18n="s4">RAG, AI agent, tìm kiếm ngữ nghĩa · Qdrant, vector search, OCR và xử lý tài liệu · Vertex AI, Gemini Enterprise</span></div>
-              <div class="sk"><b data-i18n="s5.l">Lập trình</b><span>Python, Node.js, Java, Bash, C/C++</span></div>
-              <div class="sk"><b data-i18n="s6.l">IoT &amp; nhúng</b><span>Arduino, Raspberry Pi, Node-RED, OpenHAB, Flutter</span></div>
-            </div>
-          </div>
-          <div class="block two">
-            <div>
-              <span class="mono block-label" data-i18n="p.cert.l">Chứng chỉ</span>
-              <ul class="list">
-                <li>Solace Certified Integration Associate<span>2025–2028</span></li>
-                <li>Solace Certified Solutions Consultant<span>2025–2028</span></li>
-                <li>Google Cloud Professional Cloud Architect<span>2023–2025</span></li>
-                <li>Google Cloud Associate Cloud Engineer<span>2022–2025</span></li>
-                <li>HarvardX — Computer Science for AI &amp; Web Development<span>2021</span></li>
-                <li data-i18n-html="c.jlpt">Năng lực tiếng Nhật JLPT N4<span>2019</span></li>
-              </ul>
-            </div>
-            <div>
-              <span class="mono block-label" data-i18n="p.award.l">Giải thưởng</span>
-              <ul class="list">
-                <li data-i18n-html="a1">TopDev Challenge 2020 — hạng nhất vòng chung kết<span>2020</span></li>
-                <li data-i18n-html="a2">Học bổng Trường Đại học Bách khoa TP.HCM, học kỳ 2<span>2017–2018</span></li>
-                <li data-i18n-html="a3">Huy chương Đồng, Olympic truyền thống 30/4 lần thứ XXII môn Toán<span>2016</span></li>
-                <li data-i18n-html="a4">Giải Nhì, kỳ thi học sinh giỏi Toán tỉnh Ninh Thuận<span>2016–2017</span></li>
-              </ul>
-            </div>
-          </div>
+      <h1 data-i18n="hero.title">Game thắng bằng suy nghĩ.</h1>
+      <div class="hero__foot">
+        <p class="lead" data-i18n="hero.lead">NexaEvo là tổ chức làm game độc lập ở TP.&nbsp;Hồ Chí Minh.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:hphung10499@gmail.com" data-i18n="cta.mail">Viết cho NexaEvo</a>
+          <a class="btn btn--quiet" href="tel:+84964013606" data-i18n="cta.call">Gọi 0964 013 606</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="research">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="mono" data-i18n="res.label">02 — Nghiên cứu</div>
-        <div>
-          <h2 data-i18n="res.title">Câu hỏi đầu tiên: báo trước sự cố trên dây chuyền khi điều kiện vận hành luôn thay đổi.</h2>
-          <p data-i18n="res.lede">Bốn bài toán dưới đây hay bị gộp làm một. NexaEvo tách riêng từng bài, vì mỗi bài cần dữ liệu và cách đo khác nhau.</p>
-        </div>
-      </div>
-      <div class="questions">
-        <div><span class="mono" data-i18n="q1.tag">Phát hiện</span><h3 data-i18n="q1.t">Máy có đang bất thường không?</h3><p data-i18n="q1.b">Cần dữ liệu phân biệt rõ lúc máy bình thường và lúc có lỗi.</p></div>
-        <div><span class="mono" data-i18n="q2.tag">Dự báo</span><h3 data-i18n="q2.t">Sự cố có xảy ra trong thời gian tới không?</h3><p data-i18n="q2.b">Cần lịch sử theo thời gian của từng máy và định nghĩa rõ thế nào là sự cố.</p></div>
-        <div><span class="mono" data-i18n="q3.tag">Tuổi thọ còn lại</span><h3 data-i18n="q3.t">Máy còn chạy được bao lâu?</h3><p data-i18n="q3.b">Cần trọn vòng đời của linh kiện, từ lúc mới đến lúc hỏng.</p></div>
-        <div><span class="mono" data-i18n="q4.tag">Cảnh báo</span><h3 data-i18n="q4.t">Khi nào nên báo, và báo cho ai?</h3><p data-i18n="q4.b">Cần biết đội bảo trì chịu được bao nhiêu cảnh báo sai mỗi tuần.</p></div>
-      </div>
-      <div class="sub">
-        <div class="mono" data-i18n="hyp.label">Hướng đang kiểm chứng</div>
-        <div class="hyp">
-          <div class="hyp-row"><span class="mono">H1</span><h3 data-i18n="h1.t">Ngưỡng theo chế độ vận hành</h3><p data-i18n="h1.b">Lúc tải nặng và lúc tải nhẹ, “bình thường” của một máy khác nhau. Ngưỡng cảnh báo cần đổi theo chế độ chạy và theo độ trôi của dữ liệu.</p></div>
-          <div class="hyp-row"><span class="mono">H2</span><h3 data-i18n="h2.t">Cảnh báo biết khi nào chưa chắc</h3><p data-i18n="h2.b">Mô hình được phép nói “chưa đủ chắc” thay vì báo bừa. Số cảnh báo gửi cho đội bảo trì có mức trần cố định.</p></div>
-          <div class="hyp-row"><span class="mono">H3</span><h3 data-i18n="h3.t">Các cảm biến phải khớp nhau</h3><p data-i18n="h3.b">Độ rung, nhiệt độ và dòng điện cùng mô tả một cỗ máy. Khi chúng mâu thuẫn, chính sự mâu thuẫn là tín hiệu cần xem.</p></div>
-          <div class="hyp-row"><span class="mono">H4</span><h3 data-i18n="h4.t">Bối cảnh của cả dây chuyền</h3><p data-i18n="h4.b">Một máy trục trặc kéo theo các máy phía sau. Sơ đồ dây chuyền giúp hiểu sự cố lan ra như thế nào.</p></div>
-        </div>
-        <p class="footnote" data-i18n="hyp.note">Mỗi hướng được so với các phương pháp đơn giản trước. Chỉ tối đa hai hướng tốt nhất được đi tiếp.</p>
-      </div>
+  <section class="about" id="gioi-thieu" aria-labelledby="about-h">
+    <div class="container grid">
+      <h2 id="about-h" data-i18n="about.title">NexaEvo là ai?</h2>
+      <dl class="facts">
+        <div><dt data-i18n="about.what.t">Làm gì</dt><dd data-i18n="about.what">Game nguyên bản: thế giới, luật chơi và câu chuyện do chúng tôi tự nghĩ ra.</dd></div>
+        <div><dt data-i18n="about.where.t">Ở đâu</dt><dd data-i18n="about.where">TP.&nbsp;Hồ Chí Minh, Việt Nam.</dd></div>
+        <div><dt data-i18n="about.form.t">Hình thức</dt><dd data-i18n="about.form">Một tổ chức độc lập, tự quyết định làm game gì và làm thế nào.</dd></div>
+        <div><dt data-i18n="about.now.t">Đang làm</dt><dd data-i18n="about.now">Dự án game đầu tiên.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="publications">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="mono" data-i18n="pub.label">03 — Công bố</div>
-        <div><h2 data-i18n="pub.title">Một cảnh báo được tính là “báo trúng” theo cách nào?</h2></div>
-      </div>
-      <div class="pub">
-        <article>
-          <div class="mono" data-i18n="pub.meta">Preprint · v1.0.0 · 03/10/2026 · 11 trang · CC BY 4.0</div>
-          <h3 class="pub-title"><a href="papers/alarm-policy-sensitivity/">Alarm-Policy Sensitivity in Bearing Endpoint Warning: A Conveyor-Motivated Dataset Audit</a></h3>
-          <p class="byline">Nguyễn Hoàng Phụng · NexaEvo · DOI <a href="https://doi.org/10.5281/zenodo.23117996">10.5281/zenodo.23117996</a></p>
-          <p class="pub-summary" data-i18n="pub.summary">Bài kiểm tra cách chấm điểm cảnh báo sớm hỏng ổ bi trên trọn vòng đời của 15 ổ bi XJTU-SY và 6 ổ bi PRONOSTIA. Cùng một điểm số, chỉ đổi cách tính “báo trúng” là kết luận đã khác. Vì vậy số sự cố bắt được, số cảnh báo phải gửi và thời gian cảnh báo bật cần được báo cáo cùng nhau.</p>
-          <div class="facts">
-            <div class="fact"><b>8 → 14</b><p data-i18n="f1">Cùng điểm số RMS trên 15 ổ bi: chỉ tính cảnh báo mới phát ra trong 15 phút cuối thì trúng 8. Tính cả cảnh báo đã bật từ trước thì thành 14.</p></div>
-            <div class="fact"><b data-i18n="f2.n">10,76 / giờ</b><p data-i18n="f2">Trên PRONOSTIA, hồi quy logistic bắt đủ 6/6 ổ bi, nhưng phát 10,76 cảnh báo sớm cho mỗi giờ theo dõi.</p></div>
-            <div class="fact"><b>37 → 13</b><p data-i18n="f3">Chỉ bật cảnh báo sau hai lần xác nhận liên tiếp: cảnh báo sớm của hồi quy logistic giảm từ 37 xuống 13, số ổ bi báo trúng vẫn là 5/15.</p></div>
-          </div>
-          <div class="pub-actions">
-            <a class="btn btn-primary" href="https://zenodo.org/records/23117996" data-i18n="pub.zenodo">Đọc trên Zenodo</a>
-            <a class="btn btn-ghost" href="papers/alarm-policy-sensitivity/" data-i18n="pub.page">Tóm tắt và trích dẫn</a>
-          </div>
-        </article>
-        <figure class="figure" style="margin:0">
-          <span class="mono" id="chart-label">XJTU-SY · 15 ổ bi · H = 15 phút</span>
-          <div class="pairs" id="pairs" role="img" aria-label="RMS: 8 trên 15 ổ bi theo cảnh báo mới, 14 trên 15 theo cảnh báo đang bật. Hồi quy logistic: 5 và 11." data-i18n-aria="chart.aria"></div>
-          <figcaption data-i18n="chart.cap">Mỗi ô là một ổ bi. Ô cam đậm: có cảnh báo mới phát ra trong 15 phút cuối. Ô cam nhạt: chỉ cần cảnh báo đang bật. Điểm số của mô hình không đổi.</figcaption>
-        </figure>
-      </div>
+  <section class="status" id="du-an" aria-labelledby="status-h">
+    <div class="container grid status__grid">
+      <h2 id="status-h" data-i18n="status.title">Game gì?</h2>
+      <p class="display status__line" data-i18n="status.line">Chưa công bố.</p>
+      <p class="status__note" data-i18n="status.note">Dự án đầu tiên đang được phát triển. Tên game, thể loại và nền tảng sẽ được công bố khi đã sẵn sàng để giới thiệu. Hiện chưa có ngày cụ thể.</p>
     </div>
   </section>
 
-  <section id="method">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="mono" data-i18n="m.label">04 — Cách làm</div>
-        <div><h2 data-i18n="m.title">Sáu cổng kiểm tra trước khi một kết quả được gọi là kết quả.</h2></div>
+  <section class="rules" id="nguyen-tac" aria-labelledby="rules-h">
+    <div class="container">
+      <div class="grid rules__head">
+        <h2 id="rules-h" data-i18n="rules.title">Điều gì sẽ không đổi?</h2>
+        <p class="lead" data-i18n="rules.lead">Dù game đầu tiên là gì, bốn điều này giữ nguyên.</p>
       </div>
-      <div class="gates">
-        <div class="gate"><span class="mono">G0</span><h3 data-i18n="g0.t">Khảo sát</h3><p data-i18n="g0.b">Đọc nguồn gốc. Kiểm tra dữ liệu, quyền sử dụng và chi phí tính toán.</p></div>
-        <div class="gate"><span class="mono">G1</span><h3 data-i18n="g1.t">Chốt đề bài</h3><p data-i18n="g1.b">Cố định bài toán, cách chia dữ liệu theo thời gian và theo máy, thước đo và điểm dừng trước khi chạy.</p></div>
-        <div class="gate"><span class="mono">G2</span><h3 data-i18n="g2.t">Đối chứng</h3><p data-i18n="g2.b">Tái lập các phương pháp đơn giản. Kiểm tra lại cách tính thước đo một cách độc lập.</p></div>
-        <div class="gate"><span class="mono">G3</span><h3 data-i18n="g3.t">Thực nghiệm</h3><p data-i18n="g3.b">Thử từng thành phần, chạy lặp nhiều lần, ghi lại cả kết quả không như mong đợi.</p></div>
-        <div class="gate"><span class="mono">G4</span><h3 data-i18n="g4.t">Phản biện</h3><p data-i18n="g4.b">Kết quả được chạy lại độc lập và soi kỹ trước khi công bố.</p></div>
-        <div class="gate"><span class="mono">G5</span><h3 data-i18n="g5.t">Thí điểm</h3><p data-i18n="g5.b">Chạy song song với hệ thống thật và chỉ quan sát. Không tự điều khiển máy.</p></div>
-      </div>
-      <div class="measure">
-        <div class="mono" data-i18n="measure.label">Thước đo chính</div>
-        <p data-i18n="measure.text">Bắt được bao nhiêu sự cố, báo trước được bao lâu, trong khi số cảnh báo sai không vượt mức đã thống nhất từ đầu.</p>
-      </div>
+      <ul class="rules__list">
+        <li><h3 data-i18n="r1.t">Suy nghĩ hơn may rủi</h3><p data-i18n="r1">Thắng nhờ đọc tình huống và chọn đúng. May rủi, nếu có, là thứ để tính, không để cầu.</p></li>
+        <li><h3 data-i18n="r2.t">Công bằng, không pay-to-win</h3><p data-i18n="r2">Tiền không mua được lợi thế khi chơi. Ai cũng chơi cùng một luật.</p></li>
+        <li><h3 data-i18n="r3.t">Thế giới của riêng mình</h3><p data-i18n="r3">Thế giới, nhân vật và câu chuyện tự viết, mang giọng Việt.</p></li>
+        <li><h3 data-i18n="r4.t">Làm kỹ từng phần</h3><p data-i18n="r4">Hình ảnh, luật chơi và kiểm thử được làm kỹ như nhau.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section id="collaborate">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="mono" data-i18n="c.label">05 — Hợp tác</div>
-        <div><h2 data-i18n="c.title">Cùng làm nghiên cứu với NexaEvo.</h2></div>
+  <section class="contact" id="lien-he" aria-labelledby="contact-h">
+    <div class="container grid contact__grid">
+      <div class="contact__who">
+        <h2 id="contact-h" data-i18n="contact.title">Ai nên liên hệ?</h2>
+        <dl class="who">
+          <div><dt data-i18n="w1.t">Đối tác</dt><dd data-i18n="w1">Phát hành, sự kiện, cùng sản xuất.</dd></div>
+          <div><dt data-i18n="w2.t">Báo chí</dt><dd data-i18n="w2">Phỏng vấn và thông tin về NexaEvo.</dd></div>
+          <div><dt data-i18n="w3.t">Người chơi</dt><dd data-i18n="w3">Góp ý và câu hỏi, kể cả khi game chưa ra mắt.</dd></div>
+          <div><dt data-i18n="w4.t">Người muốn cùng làm</dt><dd data-i18n="w4">Kể về bạn và những gì bạn đã làm: mỹ thuật, lập trình, thiết kế, âm thanh hay viết.</dd></div>
+        </dl>
       </div>
-      <div class="collab">
-        <div class="c-row"><h3 data-i18n="c1.t">Nhà máy</h3><p data-i18n="c1.b">Bạn có dữ liệu cảm biến và nhật ký bảo trì? Hãy cùng phân tích, hoặc chạy thử song song trên một dây chuyền.</p></div>
-        <div class="c-row"><h3 data-i18n="c2.t">Nhà nghiên cứu</h3><p data-i18n="c2.b">Cùng tái lập kết quả, phản biện hoặc viết bài.</p></div>
-        <div class="c-row"><h3 data-i18n="c3.t">Người đọc</h3><p data-i18n="c3.b">Góp ý cho bản thảo và chỉ ra chỗ lập luận còn yếu.</p></div>
-      </div>
-      <div class="mail-row">
-        <p class="mono" data-i18n="c.mail">Viết cho NexaEvo</p>
-        <a class="mail" href="mailto:hphung10499@gmail.com">hphung10499@gmail.com</a>
+      <div class="reach-card">
+        <dl class="reach">
+          <div><dt>Email</dt><dd><a href="mailto:hphung10499@gmail.com">hphung10499@gmail.com</a></dd></div>
+          <div><dt data-i18n="reach.phone.t">Điện thoại</dt><dd><a href="tel:+84964013606" data-i18n="reach.phone">0964 013 606</a></dd></div>
+          <div><dt data-i18n="reach.place.t">Nơi làm việc</dt><dd data-i18n="reach.place">TP.&nbsp;Hồ Chí Minh, Việt Nam</dd></div>
+        </dl>
+        <p class="reach-card__note" data-i18n="reach.note">Viết bằng tiếng Việt hay tiếng Anh đều được.</p>
+        <a class="btn" href="mailto:hphung10499@gmail.com" data-i18n="cta.mail">Viết cho NexaEvo</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 NexaEvo · nexaevo.org</span>
-    <span data-i18n="foot">Nghiên cứu AI và IoT cho bảo trì công nghiệp.</span>
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="foot__line" data-i18n="foot.line">Hẹn gặp lại khi game đầu tiên ra mắt.</p>
+    <div class="foot__row">
+      <ul class="foot__links">
+        <li><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a></li>
+        <li><a href="#nguyen-tac" data-i18n="nav.rules">Nguyên tắc</a></li>
+        <li><a href="#lien-he" data-i18n="nav.contact">Liên hệ</a></li>
+      </ul>
+      <p class="foot__legal" data-i18n="foot.legal">© 2026 NexaEvo. TP.&nbsp;Hồ Chí Minh, Việt Nam.</p>
+    </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  // Table 3 of the paper: timely onset hits vs active-state-overlap hits out of 15 XJTU-SY bearings.
-  var PAIRS = [['RMS', 8, 14], ['Logistic', 5, 11]];
-  var LBL = { vi: ['Cảnh báo mới', 'Đang bật'], en: ['New alarm', 'Already active'] };
-  function drawPairs(lang) {
-    var h = '';
-    PAIRS.forEach(function (p) {
-      h += '<div><div class="pair-head"><span>' + (p[0] === 'Logistic' && lang !== 'en' ? 'Hồi quy logistic' : p[0]) + '</span></div>';
-      [[p[1], ''], [p[2], ' soft']].forEach(function (r, k) {
-        var c = ''; for (var i = 0; i < 15; i++) c += '<i' + (i < r[0] ? ' class="on"' : '') + '></i>';
-        h += '<div class="pair-row"><span>' + LBL[lang][k] + '</span><div class="cells' + r[1] + '">' + c + '</div><b>' + r[0] + '/15</b></div>';
-      });
-      h += '</div>';
-    });
-    document.getElementById('pairs').innerHTML = h;
-  }
-  drawPairs('vi');
-
   var EN = {
-    'nav.research': 'Research', 'nav.pub': 'Publications', 'nav.method': 'Method', 'nav.about': 'About Phung', 'nav.collab': 'Collaborate',
-    'hero.eyebrow': 'Personal research organisation · Ho Chi Minh City',
-    'hero.title': 'Early warning for production lines, <em>built on evidence first.</em>',
-    'hero.lede': 'NexaEvo is the personal research organisation of Nguyen Hoang Phung, working on AI and IoT for industrial maintenance. Every result states the data used, how it was measured and where it stops holding.',
-    'hero.cta1': 'Read the latest publication', 'hero.cta2': 'Collaborate with us',
-    'who': 'Founder · Lead researcher · DevOps/SRE and IoT engineer',
-    'latest.label': 'Latest publication', 'latest.meta': 'Preprint · Zenodo · 3 Oct 2026', 'latest.pdf': 'Read on Zenodo →', 'latest.alt': 'First page of the preprint on Zenodo',
-    'res.label': '02 — Research',
-    'res.title': 'First question: warning of line failures early, while operating conditions keep changing.',
-    'res.lede': 'The four problems below are often treated as one. NexaEvo keeps them apart, because each needs different data and a different measure.',
-    'q1.tag': 'Detection', 'q1.t': 'Is the machine abnormal right now?', 'q1.b': 'Needs data that clearly separates normal running from faults.',
-    'q2.tag': 'Forecasting', 'q2.t': 'Will a failure happen in the coming window?', 'q2.b': 'Needs time-ordered history per machine and a clear definition of failure.',
-    'q3.tag': 'Remaining life', 'q3.t': 'How long can the machine keep running?', 'q3.b': 'Needs complete component lifetimes, from new to failure.',
-    'q4.tag': 'Alerting', 'q4.t': 'When is a warning worth sending, and to whom?', 'q4.b': 'Needs to know how many false alerts a maintenance team can absorb each week.',
-    'hyp.label': 'Hypotheses under test',
-    'h1.t': 'Thresholds that follow the operating regime', 'h1.b': 'Under heavy and light load, a machine has different normals. Alert thresholds should follow the regime and the drift of the data.',
-    'h2.t': 'Warnings that know when they are unsure', 'h2.b': 'The model may say “not sure yet” instead of guessing. Alerts sent to the maintenance team stay under a fixed budget.',
-    'h3.t': 'Sensors that must agree', 'h3.b': 'Vibration, temperature and current describe the same machine. When they disagree, the disagreement itself is worth a look.',
-    'h4.t': 'Context of the whole line', 'h4.b': 'One faulty machine affects the ones after it. The line layout helps explain how a fault spreads.',
-    'hyp.note': 'Each direction is compared with simple methods first. At most the two strongest go forward.',
-    'pub.label': '03 — Publications', 'pub.title': 'What counts as a warning that “hit”?',
-    'pub.meta': 'Preprint · v1.0.0 · 3 Oct 2026 · 11 pages · CC BY 4.0',
-    'pub.summary': 'The paper audits how early bearing-failure warnings are scored, on complete histories of 15 XJTU-SY and 6 PRONOSTIA bearings. With the same scores, changing only what counts as a hit changes the conclusion. Failures caught, notifications sent and time spent in alarm should therefore be reported together.',
-    'f1': 'Same RMS scores on 15 bearings: counting only alarms newly issued in the last 15 minutes gives 8 hits. Counting alarms already active gives 14.',
-    'f2.n': '10.76 / hour', 'f2': 'On PRONOSTIA, logistic regression catches all 6 bearings, but issues 10.76 early alarms per monitored hour.',
-    'f3': 'Raising an alarm only after two consecutive confirmations cuts logistic early alarms from 37 to 13, while timely hits stay at 5/15.',
-    'pub.zenodo': 'Read on Zenodo', 'pub.page': 'Abstract and citation',
-    'chart.aria': 'RMS: 8 of 15 bearings by newly issued alarm, 14 of 15 by active alarm. Logistic regression: 5 and 11.',
-    'chart.cap': 'Each cell is one bearing. Dark orange: a new alarm was issued in the last 15 minutes. Light orange: an active alarm is enough. The model scores do not change.',
-    'm.label': '04 — Method', 'm.title': 'Six gates before a result is called a result.',
-    'g0.t': 'Survey', 'g0.b': 'Read primary sources. Check the data, usage rights and compute cost.',
-    'g1.t': 'Freeze the task', 'g1.b': 'Fix the problem, splits by time and by machine, metrics and stop criteria before running.',
-    'g2.t': 'Baselines', 'g2.b': 'Reproduce simple methods. Verify how the metrics are computed, independently.',
-    'g3.t': 'Experiments', 'g3.b': 'Test each component, repeat runs, and record results that disappoint too.',
-    'g4.t': 'Review', 'g4.b': 'Results are rerun independently and scrutinised before publication.',
-    'g5.t': 'Pilot', 'g5.b': 'Run in shadow mode beside the real system and only observe. Never act on the machines.',
-    'measure.label': 'Primary measure',
-    'measure.text': 'How many failures are caught and how early, while false alerts stay under a budget agreed at the start.',
-    'p.label': '01 — The researcher', 'p.title': 'NexaEvo is the personal research organisation of Nguyen Hoang Phung.',
-    'p.lede': 'Phung chooses the research questions, verifies the results and signs the papers. The research grows out of running real production systems.',
-    'p.role': 'Founder · Lead researcher',
-    'p.loc.l': 'Based in', 'p.loc': 'Ho Chi Minh City, Vietnam',
-    'p.edu.l': 'Education', 'p.edu': '<span class="edu">MBA, Illinois Institute of Technology (Illinois Tech) (2026 – present)</span><span class="edu">B.Eng. Electrical, Electronics and Communications, Ho Chi Minh City University of Technology (2017–2023)</span>',
-    'p.lang.l': 'Languages', 'p.lang': 'Japanese, JLPT N4',
-    'p.int.l': 'Off hours', 'p.int': 'Piano, violin, portrait sketching, badminton, archery, macro photography',
-    'p.bio1': 'Phung has spent over five years running production systems: monitoring, alerting, incident response and reliability measurement. He has worked on banking systems, AWS and GCP infrastructure, and enterprise AI platforms.',
-    'p.bio2': 'He started his career as an embedded engineer building IoT devices and sensors for smart homes. NexaEvo joins the two: bringing the early-warning practice of software systems to real machines.',
-    'p.xp.l': 'Experience', 'x1.d': '06/2026 – now',
-    'x1': 'Runs the Gemini Enterprise platform for 1,000+ pilot users: monitoring, security, AI governance and private agent development. Weekly reporting to leadership on usage, ROI and risk.',
-    'x2': 'DevOps and AWS managed services across client environments: monitoring, incident response, patching and release support. Cloud security and cost optimisation.',
-    'x3': 'Production banking systems: card management, transactions, KYC, loans and payments. 24/7 on-call and night-batch monitoring.',
-    'x4': 'Led and supported GCP migrations. Set up SLIs/SLOs, on-call and postmortems. Built Java Spring Boot and Node.js services for B2C and B2B platforms.',
-    'x5': 'Smart-home and IoT devices: C/C++ firmware, MQTT, Node-RED on Raspberry Pi, Flutter apps and OpenHAB.',
-    'p.sk.l': 'Core skills', 's1.l': 'Cloud & infrastructure', 's2.l': 'Observability', 's3.l': 'Data & messaging',
-    's4': 'RAG, AI agents, semantic search · Qdrant, vector search, OCR and document parsing · Vertex AI, Gemini Enterprise',
-    's5.l': 'Programming', 's6.l': 'IoT & embedded',
-    'p.cert.l': 'Certifications', 'c.jlpt': 'Japanese Language Proficiency Test, JLPT N4<span>2019</span>',
-    'p.award.l': 'Honours & awards',
-    'a1': 'TopDev Challenge 2020 — first place, final round<span>2020</span>',
-    'a2': 'Ho Chi Minh City University of Technology scholarship, semester 2<span>2017–2018</span>',
-    'a3': 'Bronze medal, 22nd April 30th Mathematics Olympiad<span>2016</span>',
-    'a4': 'Second prize, Ninh Thuan Provincial Mathematics Competition<span>2016–2017</span>',
-    'c.label': '05 — Collaborate', 'c.title': 'Do research with NexaEvo.',
-    'c1.t': 'Factories', 'c1.b': 'Have sensor data and maintenance logs? Let us analyse them together, or run a shadow trial on one line.',
-    'c2.t': 'Researchers', 'c2.b': 'Reproduce results, review them, or co-author.',
-    'c3.t': 'Readers', 'c3.b': 'Comment on drafts and point out where the argument is weak.',
-    'c.mail': 'Write to NexaEvo', 'foot': 'Research on AI and IoT for industrial maintenance.'
+    'skip': 'Skip to content',
+    'banner.text': 'Want to make games with NexaEvo?',
+    'banner.link': 'See how to get in touch',
+    'brand.aria': 'NexaEvo, back to top',
+    'nav.aria': 'Main navigation',
+    'nav.about': 'About',
+    'nav.rules': 'Principles',
+    'nav.contact': 'Contact',
+    'lang.aria': 'Language',
+    'hero.alt': 'NexaEvo logo: a large white N with the word NexaEvo across it',
+    'hero.title': 'Games won by thinking.',
+    'hero.lead': 'NexaEvo is an independent game studio in Ho Chi Minh City.',
+    'cta.mail': 'Write to NexaEvo',
+    'cta.call': 'Call +84 964 013 606',
+    'about.title': 'Who is NexaEvo?',
+    'about.what.t': 'What',
+    'about.what': 'Original games: worlds, rules and stories we come up with ourselves.',
+    'about.where.t': 'Where',
+    'about.where': 'Ho Chi Minh City, Vietnam.',
+    'about.form.t': 'How',
+    'about.form': 'An independent studio that decides for itself which games to make and how.',
+    'about.now.t': 'Now',
+    'about.now': 'Our first game project.',
+    'status.title': 'Which game?',
+    'status.line': 'Not announced yet.',
+    'status.note': 'Our first project is in development. Its name, genre and platforms will be announced once it is ready to show. There is no date yet.',
+    'rules.title': 'What will not change?',
+    'rules.lead': 'Whatever the first game turns out to be, these four hold.',
+    'r1.t': 'Thinking over luck',
+    'r1': 'Win by reading the situation and choosing well. Chance, if any, is there to plan around, not to hope for.',
+    'r2.t': 'Fair play, no pay-to-win',
+    'r2': 'Money does not buy an advantage in play. Everyone plays by the same rules.',
+    'r3.t': 'Worlds of our own',
+    'r3': 'Worlds, characters and stories of our own, with a Vietnamese voice.',
+    'r4.t': 'Care in every part',
+    'r4': 'Art, rules and testing get the same care.',
+    'contact.title': 'Who should get in touch?',
+    'w1.t': 'Partners',
+    'w1': 'Publishing, events, co-production.',
+    'w2.t': 'Press',
+    'w2': 'Interviews and information about NexaEvo.',
+    'w3.t': 'Players',
+    'w3': 'Feedback and questions, even before the game is out.',
+    'w4.t': 'People who want to join',
+    'w4': 'Tell us about yourself and what you have made: art, code, design, sound or writing.',
+    'reach.phone.t': 'Phone',
+    'reach.phone': '+84 964 013 606',
+    'reach.place.t': 'Based in',
+    'reach.place': 'Ho Chi Minh City, Vietnam',
+    'reach.note': 'Write in Vietnamese or English, either is fine.',
+    'foot.line': 'See you when the first game is out.',
+    'foot.legal': '© 2026 NexaEvo. Ho Chi Minh City, Vietnam.'
   };
-  var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-alt],[data-i18n-aria]');
+  var META = {
+    vi: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
+    en: { title: 'NexaEvo, an independent game studio in Ho Chi Minh City', desc: 'NexaEvo is an independent game studio in Ho Chi Minh City. Its first project is in development and will be announced later.' }
+  };
+  var nodes = document.querySelectorAll('[data-i18n],[data-i18n-alt],[data-i18n-aria]');
   var VI = [];
-  nodes.forEach(function (n) { VI.push({ t: n.innerHTML, alt: n.getAttribute('alt'), aria: n.getAttribute('aria-label') }); });
-  var TITLE = { vi: document.title, en: 'NexaEvo — Personal research organisation of Nguyen Hoang Phung' };
-  var CHART = { vi: 'XJTU-SY · 15 ổ bi · H = 15 phút', en: 'XJTU-SY · 15 bearings · H = 15 min' };
+  nodes.forEach(function (n) { VI.push({ t: n.textContent, alt: n.getAttribute('alt'), aria: n.getAttribute('aria-label') }); });
   function apply(lang) {
+    var en = lang === 'en';
     nodes.forEach(function (n, i) {
-      var k = n.getAttribute('data-i18n') || n.getAttribute('data-i18n-html');
-      if (k) n.innerHTML = lang === 'en' && EN[k] ? EN[k] : VI[i].t;
+      var k = n.getAttribute('data-i18n');
+      if (k) n.textContent = en && EN[k] ? EN[k] : VI[i].t;
       var a = n.getAttribute('data-i18n-alt');
-      if (a) n.setAttribute('alt', lang === 'en' ? EN[a] : VI[i].alt);
+      if (a) n.setAttribute('alt', en ? EN[a] : VI[i].alt);
       var r = n.getAttribute('data-i18n-aria');
-      if (r) n.setAttribute('aria-label', lang === 'en' ? EN[r] : VI[i].aria);
+      if (r) n.setAttribute('aria-label', en ? EN[r] : VI[i].aria);
     });
     document.documentElement.lang = lang;
-    document.title = TITLE[lang];
-    document.getElementById('chart-label').textContent = CHART[lang];
-    drawPairs(lang);
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').content = META[lang].desc;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     try { localStorage.setItem('nexaevo.lang', lang); } catch (e) {}
   }
@@ -566,6 +229,20 @@
   try { saved = localStorage.getItem('nexaevo.lang'); } catch (e) {}
   var start = q || saved || ((navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
   if (start === 'en') apply('en');
+
+  /* The bar steps out of the way while reading down and comes back on the way up. */
+  var bar = document.querySelector('[data-bar]'), last = window.scrollY, ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      bar.classList.toggle('is-hidden', y > last && y > 240 && !bar.contains(document.activeElement));
+      last = y;
+      ticking = false;
+    });
+  }, { passive: true });
+  bar.addEventListener('focusin', function () { bar.classList.remove('is-hidden'); });
 })();
 </script>
 </body>
