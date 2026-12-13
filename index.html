@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexaEvo, tổ chức làm game độc lập ở TP. Hồ Chí Minh</title>
-<meta name="description" content="NexaEvo là tổ chức làm game độc lập ở TP. Hồ Chí Minh. Dự án đầu tiên đang được phát triển và sẽ được công bố sau.">
+<meta name="description" content="NexaEvo là tổ chức làm game độc lập ở TP. Hồ Chí Minh. Tìm hiểu Thế Trận, tựa game chiến thuật theo lượt đầu tiên của NexaEvo.">
 <link rel="canonical" href="https://nexaevo.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexaEvo">
 <meta property="og:url" content="https://nexaevo.org/">
 <meta property="og:title" content="NexaEvo, tổ chức làm game độc lập">
-<meta property="og:description" content="Game thắng bằng suy nghĩ. Một tổ chức làm game độc lập ở TP. Hồ Chí Minh; dự án đầu tiên đang được phát triển.">
+<meta property="og:description" content="Game thắng bằng suy nghĩ. Tìm hiểu Thế Trận, tựa game chiến thuật theo lượt của NexaEvo.">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://nexaevo.org/og-game.png">
@@ -86,9 +86,12 @@
 
   <section class="status" id="du-an" aria-labelledby="status-h">
     <div class="container grid status__grid">
-      <h2 id="status-h" data-i18n="status.title">Game gì?</h2>
-      <p class="display status__line" data-i18n="status.line">Chưa công bố.</p>
-      <p class="status__note" data-i18n="status.note">Dự án đầu tiên đang được phát triển. Tên game, thể loại và nền tảng sẽ được công bố khi đã sẵn sàng để giới thiệu. Hiện chưa có ngày cụ thể.</p>
+      <h2 id="status-h" data-i18n="status.title">Dự án đầu tiên</h2>
+      <p class="display status__line">Thế Trận</p>
+      <p class="status__note" data-i18n="status.note">Game chiến thuật theo lượt trên bàn cờ lục giác. Bản chơi thử đã mở trên trình duyệt.</p>
+      <div class="status__note actions">
+        <a class="btn" href="https://hphun9.itch.io/the-tran" data-i18n="status.itch">Xem trên itch.io</a>
+      </div>
     </div>
   </section>
 
@@ -96,7 +99,7 @@
     <div class="container">
       <div class="grid rules__head">
         <h2 id="rules-h" data-i18n="rules.title">Điều gì sẽ không đổi?</h2>
-        <p class="lead" data-i18n="rules.lead">Dù game đầu tiên là gì, bốn điều này giữ nguyên.</p>
+        <p class="lead" data-i18n="rules.lead">Bốn nguyên tắc NexaEvo giữ từ Thế Trận đến những game sau.</p>
       </div>
       <ul class="rules__list">
         <li><h3 data-i18n="r1.t">Suy nghĩ hơn may rủi</h3><p data-i18n="r1">Thắng nhờ đọc tình huống và chọn đúng. May rủi, nếu có, là thứ để tính, không để cầu.</p></li>
@@ -171,11 +174,11 @@
     'about.form': 'An independent studio that decides for itself which games to make and how.',
     'about.now.t': 'Now',
     'about.now': 'Our first game project.',
-    'status.title': 'Which game?',
-    'status.line': 'Not announced yet.',
-    'status.note': 'Our first project is in development. Its name, genre and platforms will be announced once it is ready to show. There is no date yet.',
+    'status.title': 'Our first game',
+    'status.note': 'A turn-based strategy game on a hex grid. The playtest is open in your browser.',
+    'status.itch': 'View on itch.io',
     'rules.title': 'What will not change?',
-    'rules.lead': 'Whatever the first game turns out to be, these four hold.',
+    'rules.lead': 'Four principles behind Thế Trận and the games we make next.',
     'r1.t': 'Thinking over luck',
     'r1': 'Win by reading the situation and choosing well. Chance, if any, is there to plan around, not to hope for.',
     'r2.t': 'Fair play, no pay-to-win',
@@ -203,7 +206,7 @@
   };
   var META = {
     vi: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
-    en: { title: 'NexaEvo, an independent game studio in Ho Chi Minh City', desc: 'NexaEvo is an independent game studio in Ho Chi Minh City. Its first project is in development and will be announced later.' }
+    en: { title: 'NexaEvo, an independent game studio in Ho Chi Minh City', desc: 'NexaEvo is an independent game studio in Ho Chi Minh City. Meet Thế Trận, our first turn-based strategy game.' }
   };
   var nodes = document.querySelectorAll('[data-i18n],[data-i18n-alt],[data-i18n-aria]');
   var VI = [];

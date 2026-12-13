@@ -1,8 +1,8 @@
 # nexaevo.org
 
 Introduction page for **NexaEvo**, an independent game studio (tổ chức làm game
-độc lập) in Ho Chi Minh City. The first project is in development and is not
-announced yet, so the page names no game, genre, platform or date.
+độc lập) in Ho Chi Minh City. Its first game, Thế Trận, is featured with a
+link to its itch.io page.
 
 Static site, no build step: `index.html`, `site.css` (the page), `tokens.css`
 (colours, type, spacing, the `@font-face` rules) and `base.css` (shared base
@@ -18,8 +18,8 @@ complete and the toggle is hidden.
   `<title>`, the meta description, `alt` and `aria-label` texts and `html lang`
   switch together. English strings live in the `EN` object at the end of
   `index.html`; Vietnamese is the markup itself.
-- Sections: hero (logo, headline, contact actions), who NexaEvo is, which game
-  (not announced yet), four principles that will not change, who should get in
+- Sections: hero (logo, headline, contact actions), who NexaEvo is, Thế Trận
+  (with its itch.io link), four principles that will not change, who should get in
   touch, footer.
 - Contact: `hphung10499@gmail.com` (mailto) and `0964 013 606`
   (`tel:+84964013606`). Ho Chi Minh City, Vietnam.
