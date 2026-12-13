@@ -1,0 +1,113 @@
+/* Hallmark · scoped extension of the NexaEvo brand · one real game view per banner. */
+/* Critique: the fullscreen capture carries the section; the frame and actions stay quiet. */
+:root {
+  --game-surface: #0c1926;
+  --game-frame: #2e4b60;
+  --game-control: #172c3c;
+  --game-paper: #f3f6f7;
+  --game-muted: #c3d1db;
+  --game-scan: #d7b572;
+}
+.game-showcase {
+  padding-block: var(--section-gap-s);
+  border-block: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+.game-showcase h2 {
+  font-size: var(--text-section);
+  margin-block-end: var(--space-lg);
+  text-wrap: balance;
+}
+.game-showcase__list { display: grid; gap: var(--space-xl); }
+.game-feature {
+  min-width: 0;
+  border: var(--rule-hair) solid var(--game-frame);
+  border-radius: var(--radius-card);
+  background: var(--game-surface);
+  color: var(--game-paper);
+}
+.game-feature__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: var(--space-md) var(--space-xl);
+  padding: clamp(16px, 3vw, 36px);
+}
+.game-feature__summary { min-width: 0; }
+.game-feature__summary h3 {
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.18;
+}
+.game-feature__summary p { margin-top: var(--space-xs); color: var(--game-muted); }
+.game-feature__actions { align-items: center; }
+.game-feature__actions .btn {
+  --color-btn: var(--game-paper);
+  --color-btn-ink: var(--game-surface);
+  --color-btn-hover: var(--game-muted);
+  --color-accent: var(--game-paper);
+  --color-accent-ink: var(--game-surface);
+  --color-ink: var(--game-paper);
+  --color-paper-2: var(--game-control);
+  --color-rule: var(--game-frame);
+  --color-focus: var(--game-scan);
+  box-shadow: none;
+}
+.game-feature__screen {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-block-start: var(--rule-hair) solid var(--game-frame);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  --color-focus: var(--game-scan);
+}
+.game-feature__screen:focus-visible { outline-offset: -4px; }
+.game-feature__backdrop { display: block; width: 100%; height: auto; }
+.game-feature__expand {
+  position: absolute;
+  inset-inline-end: var(--space-sm);
+  inset-block-end: var(--space-sm);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  visibility: hidden;
+  color: var(--game-paper);
+  background: var(--game-surface);
+  border: 1px solid var(--game-frame);
+  border-radius: var(--radius-control, var(--radius-card));
+}
+.game-feature__screen:is(:hover, :focus-visible) .game-feature__expand {
+  visibility: visible;
+  color: var(--game-surface);
+  background: var(--game-paper);
+}
+.game-feature__screen:active .game-feature__expand { background: var(--game-muted); }
+.game-feature__scan { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .game-feature__scan {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    border-inline-start: 2px solid var(--game-scan);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--game-scan) 20%, transparent), transparent 13%);
+  }
+  .game-feature__screen[data-scanned] .game-feature__scan { animation: board-scan 850ms cubic-bezier(.27,.58,.54,1) both; }
+  @keyframes board-scan {
+    0% { transform: translateX(0); opacity: 0; }
+    12% { opacity: .8; }
+    78% { opacity: .76; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+}
+@media (max-width: 56rem) {
+  .game-feature__info { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 40rem) {
+  .game-feature__actions .btn { flex: 1 1 max-content; min-height: 44px; padding-inline: var(--space-md); }
+  .game-feature__expand { inset-inline-end: var(--space-xs); inset-block-end: var(--space-xs); }
+}

@@ -27,7 +27,8 @@
 <link rel="preload" href="fonts/bungee-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=2026-12-01">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://nexaevo.org/#org","name":"NexaEvo","description":"Independent game studio in Ho Chi Minh City, Vietnam, making original games. The first project is in development.","url":"https://nexaevo.org/","logo":"https://nexaevo.org/logo-512.png","email":"hphung10499@gmail.com","telephone":"+84964013606","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"}}</script>
-<link rel="stylesheet" href="/assets/the-tran-shots.css?v=1">
+<link rel="stylesheet" href="assets/game-showcase.css">
+<script src="assets/game-showcase.js" defer></script>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -44,6 +45,7 @@
     <a class="brand" href="#top" aria-label="NexaEvo, về đầu trang" data-i18n-aria="brand.aria"><img src="logo-64.png" width="64" height="64" alt=""><span>NexaEvo</span></a>
     <nav aria-label="Điều hướng chính" data-i18n-aria="nav.aria">
       <ul class="bar__links">
+        <li><a href="#du-an" data-i18n="status.title">Game</a></li>
         <li><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a></li>
         <li><a href="#nguyen-tac" data-i18n="nav.rules">Nguyên tắc</a></li>
       </ul>
@@ -85,27 +87,29 @@
     </div>
   </section>
 
-  <section class="status" id="du-an" aria-labelledby="status-h">
-    <div class="container grid status__grid">
-      <h2 id="status-h" data-i18n="status.title">Dự án đầu tiên</h2>
-      <p class="display status__line">Thế Trận</p>
-      <p class="status__note" data-i18n="status.note">Game chiến thuật theo lượt trên bàn cờ lục giác. Bản chơi thử đã mở trên trình duyệt.</p>
-      <div class="status__note actions">
-        <a class="btn" href="https://hphun9.itch.io/the-tran" data-i18n="status.itch">Xem trên itch.io</a>
-      </div>
-      <div class="tt-shots">
-        <figure class="tt-shot">
-          <a href="/assets/the-tran-match.webp">
-            <img src="/assets/the-tran-match.webp" srcset="/assets/the-tran-match-720.webp 720w, /assets/the-tran-match.webp 1440w" sizes="(max-width: 46rem) calc(100vw - 48px), 56vw" width="1440" height="900" loading="lazy" decoding="async" alt="Một trận Thế Trận với quân cờ, cứ điểm và địa hình trên bàn lục giác" data-i18n-alt="status.matchAlt">
+  <section class="game-showcase" id="du-an" aria-labelledby="status-h">
+    <div class="container">
+      <h2 id="status-h" data-i18n="status.title">Game</h2>
+      <div class="game-showcase__list">
+        <article class="game-feature" aria-labelledby="the-tran-title">
+          <div class="game-feature__info">
+            <div class="game-feature__summary">
+              <h3 id="the-tran-title">Thế Trận</h3>
+              <p data-i18n="status.note">Game chiến thuật theo lượt trên bàn cờ lục giác. Bản chơi thử đã mở trên trình duyệt.</p>
+            </div>
+            <div class="actions game-feature__actions">
+              <a class="btn" href="https://thetran.nexaevo.org/" data-i18n="status.play">Chơi thử</a>
+              <a class="btn btn--quiet" href="https://hphun9.itch.io/the-tran" data-i18n="status.itch">Xem trên itch.io</a>
+            </div>
+          </div>
+          <a class="game-feature__screen" href="assets/the-tran-fullscreen.webp" aria-label="Xem ảnh gốc của Thế Trận" data-i18n-aria="status.full">
+            <img class="game-feature__backdrop" src="assets/the-tran-fullscreen-1280.webp" srcset="assets/the-tran-fullscreen-768.webp 768w, assets/the-tran-fullscreen-1280.webp 1280w, assets/the-tran-fullscreen.webp 1920w" sizes="(min-width: 1240px) 1184px, calc(100vw - 48px)" width="1920" height="1080" loading="lazy" decoding="async" alt="Toàn bộ màn hình trận Thế Trận với Sa bàn địa hình và Quân cờ Tân Kỷ Nguyên" data-i18n-alt="status.matchAlt">
+            <span class="game-feature__scan" aria-hidden="true"></span>
+            <span class="game-feature__expand" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+            </span>
           </a>
-          <figcaption data-i18n="status.match">Trong trận</figcaption>
-        </figure>
-        <figure class="tt-shot">
-          <a href="/assets/the-tran-menu.webp">
-            <img src="/assets/the-tran-menu.webp" srcset="/assets/the-tran-menu-720.webp 720w, /assets/the-tran-menu.webp 1440w" sizes="(max-width: 46rem) calc(100vw - 48px), 40vw" width="1440" height="900" loading="lazy" decoding="async" alt="Màn hình chính Thế Trận với sa bàn và các chế độ chơi" data-i18n-alt="status.menuAlt">
-          </a>
-          <figcaption data-i18n="status.menu">Màn hình chính</figcaption>
-        </figure>
+        </article>
       </div>
     </div>
   </section>
@@ -190,13 +194,12 @@
     'about.studio': 'Read about NexaEvo',
     'about.now.t': 'Now',
     'about.now': 'Our first game project.',
-    'status.title': 'Our first game',
+    'status.title': 'Games',
     'status.note': 'A turn-based strategy game on a hex grid. The playtest is open in your browser.',
+    'status.play': 'Playtest',
     'status.itch': 'View on itch.io',
-    'status.match': 'In a match',
-    'status.matchAlt': 'A Thế Trận match with units, strongpoints and terrain on a hex grid',
-    'status.menu': 'Main menu',
-    'status.menuAlt': 'The Thế Trận main menu with a strategy board and game modes',
+    'status.full': 'View the original Thế Trận screenshot',
+    'status.matchAlt': 'Full Thế Trận match screen with the Relief Board and Neo Command pieces',
     'rules.title': 'What will not change?',
     'rules.lead': 'Four principles behind Thế Trận and the games we make next.',
     'r1.t': 'Thinking over luck',

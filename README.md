@@ -23,6 +23,12 @@ complete and the toggle is hidden.
   touch, footer.
 - Studio introduction: `/studio/` (Vietnamese) and `/studio/en/` (English), linked
   from the About section in the selected language. Both article pages work without JavaScript.
+- The homepage's `#du-an` section lists games as `.game-feature` articles. For
+  a future game, add another article with its own image, copy, links and English
+  keys. The Thế Trận visual is an uncropped 1920×1080 capture from the public
+  playtest (bundle `index-DQCF1wCE.js`, Neo interface, Relief Board, Neo Command
+  pieces). Use an image at the same aspect ratio and supply responsive WebPs.
+  The one-shot scan stays decorative; the image and links work without it.
 - Contact: `hphung10499@gmail.com` (mailto) and `0964 013 606`
   (`tel:+84964013606`). Ho Chi Minh City, Vietnam.
 - No invented figures, quotes, logos, team members or awards; no trackers, no
