@@ -1,0 +1,20 @@
+.tt-shots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.tt-shot { margin: 0; min-width: 0; }
+.tt-shot a { display: block; border-radius: var(--radius-card); }
+.tt-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+.tt-shot figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); }
+@media (max-width: 46rem) {
+  .tt-shots { grid-template-columns: minmax(0, 1fr); }
+}
