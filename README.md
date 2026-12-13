@@ -31,7 +31,7 @@ complete and the toggle is hidden.
   The one-shot scan stays decorative; the image and links work without it.
 - The homepage controller opening uses the official NexaEvo mark unmodified
   (`assets/nexaevo-controller.svg`). The SVG overlay aligns to the original
-  viewBox: D-pad, lower face button, upper face button, then a short spark.
+  viewBox: D-pad, lower face button, then a short spark at the upper face button.
   The sequence is optional and replayable, and never intercepts scrolling.
   The cue is a normal `#du-an` link with smooth navigation when motion is enabled.
 - Contact: `hphung10499@gmail.com` (mailto) and `0964 013 606`
