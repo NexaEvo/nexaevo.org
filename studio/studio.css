@@ -1,0 +1,14 @@
+.studio-nav { justify-content: space-between; }
+.studio-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.studio-nav__home { font-weight: 700; font-size: var(--text-lg); text-decoration: none; }
+.studio-nav__home:hover { text-decoration: underline; }
+
+.studio-main { padding-block: var(--section-gap-s); }
+.studio-article { display: grid; gap: var(--space-xl); max-width: 62ch; }
+.studio-article header, .studio-article section { display: grid; gap: var(--space-md); }
+.studio-article h1 { font-size: var(--text-section); max-width: 20ch; line-height: 1.17; }
+.studio-nobr { white-space: nowrap; }
+.studio-article h2 { font-size: var(--text-2xl); line-height: 1.2; }
+.studio-article .lead { color: var(--color-ink-2); }
+.studio-article section { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-xl); }
+.studio-article .actions { margin-top: var(--space-xs); }

@@ -78,7 +78,7 @@
       <dl class="facts">
         <div><dt data-i18n="about.what.t">Làm gì</dt><dd data-i18n="about.what">Game nguyên bản: thế giới, luật chơi và câu chuyện do chúng tôi tự nghĩ ra.</dd></div>
         <div><dt data-i18n="about.where.t">Ở đâu</dt><dd data-i18n="about.where">TP.&nbsp;Hồ Chí Minh, Việt Nam.</dd></div>
-        <div><dt data-i18n="about.form.t">Hình thức</dt><dd data-i18n="about.form">Một tổ chức độc lập, tự quyết định làm game gì và làm thế nào.</dd></div>
+        <div><dt data-i18n="about.form.t">Hình thức</dt><dd><span data-i18n="about.form">Một tổ chức độc lập, tự quyết định làm game gì và làm thế nào.</span> <a href="/studio/" data-i18n="about.studio" data-href-en="/studio/en/">Đọc bài giới thiệu NexaEvo</a></dd></div>
         <div><dt data-i18n="about.now.t">Đang làm</dt><dd data-i18n="about.now">Dự án game đầu tiên.</dd></div>
       </dl>
     </div>
@@ -172,6 +172,7 @@
     'about.where': 'Ho Chi Minh City, Vietnam.',
     'about.form.t': 'How',
     'about.form': 'An independent studio that decides for itself which games to make and how.',
+    'about.studio': 'Read about NexaEvo',
     'about.now.t': 'Now',
     'about.now': 'Our first game project.',
     'status.title': 'Our first game',
@@ -210,7 +211,7 @@
   };
   var nodes = document.querySelectorAll('[data-i18n],[data-i18n-alt],[data-i18n-aria]');
   var VI = [];
-  nodes.forEach(function (n) { VI.push({ t: n.textContent, alt: n.getAttribute('alt'), aria: n.getAttribute('aria-label') }); });
+  nodes.forEach(function (n) { VI.push({ t: n.textContent, alt: n.getAttribute('alt'), aria: n.getAttribute('aria-label'), href: n.getAttribute('href') }); });
   function apply(lang) {
     var en = lang === 'en';
     nodes.forEach(function (n, i) {
@@ -220,6 +221,8 @@
       if (a) n.setAttribute('alt', en ? EN[a] : VI[i].alt);
       var r = n.getAttribute('data-i18n-aria');
       if (r) n.setAttribute('aria-label', en ? EN[r] : VI[i].aria);
+      var href = n.getAttribute('data-href-en');
+      if (href) n.setAttribute('href', en ? href : VI[i].href);
     });
     document.documentElement.lang = lang;
     document.title = META[lang].title;

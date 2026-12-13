@@ -21,6 +21,8 @@ complete and the toggle is hidden.
 - Sections: hero (logo, headline, contact actions), who NexaEvo is, Thế Trận
   (with its itch.io link), four principles that will not change, who should get in
   touch, footer.
+- Studio introduction: `/studio/` (Vietnamese) and `/studio/en/` (English), linked
+  from the About section in the selected language. Both article pages work without JavaScript.
 - Contact: `hphung10499@gmail.com` (mailto) and `0964 013 606`
   (`tel:+84964013606`). Ho Chi Minh City, Vietnam.
 - No invented figures, quotes, logos, team members or awards; no trackers, no
