@@ -29,6 +29,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://nexaevo.org/#org","name":"NexaEvo","description":"Independent game studio in Ho Chi Minh City, Vietnam, making original games. The first project is in development.","url":"https://nexaevo.org/","logo":"https://nexaevo.org/logo-512.png","email":"hphung10499@gmail.com","telephone":"+84964013606","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"}}</script>
 <link rel="stylesheet" href="assets/game-showcase.css">
 <script src="assets/game-showcase.js" defer></script>
+<link rel="stylesheet" href="assets/controller-intro.css">
+<script src="assets/controller-intro.js" defer></script>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -61,8 +63,25 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="container grid hero__grid">
-      <div class="screen crt">
-        <img src="logo-512.png" width="512" height="512" alt="Logo NexaEvo: chữ N trắng lớn, dòng chữ NexaEvo chạy ngang qua" data-i18n-alt="hero.alt" fetchpriority="high">
+      <div class="controller-intro" data-controller-intro>
+        <div class="controller-intro__stage">
+          <button class="controller-intro__play" type="button" disabled aria-label="Phát lại hiệu ứng tay cầm NexaEvo" data-i18n-aria="hero.replay">
+            <img src="assets/nexaevo-controller.svg" width="162" height="100" alt="Biểu tượng NexaEvo: tay cầm chơi game ghép từ chữ N và E" data-i18n-alt="hero.alt" fetchpriority="high">
+            <svg class="controller-intro__signals" viewBox="0 0 162.44 99.79" aria-hidden="true">
+              <path class="controller-intro__pad" d="M30 39v20M20 49h20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"/>
+              <circle class="controller-intro__key controller-intro__key--first" cx="123.4" cy="54.2" r="5.1" fill="currentColor"/>
+              <circle class="controller-intro__key controller-intro__key--last" cx="134.5" cy="40.2" r="5.1" fill="currentColor"/>
+              <g class="controller-intro__sparks" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+                <path d="M138 30l5-8m3 13 10-5m-8 12 7-1m-28-12 1-8"/>
+                <path d="M14 47l-7-2m10-6-4-7"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <a class="controller-intro__cue" href="#du-an">
+          <span data-i18n="hero.scroll">Khám phá game</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+        </a>
       </div>
       <h1 data-i18n="hero.title">Game thắng bằng suy nghĩ.</h1>
       <div class="hero__foot">
@@ -87,7 +106,7 @@
     </div>
   </section>
 
-  <section class="game-showcase" id="du-an" aria-labelledby="status-h">
+  <section class="game-showcase" id="du-an" aria-labelledby="status-h" tabindex="-1">
     <div class="container">
       <h2 id="status-h" data-i18n="status.title">Game</h2>
       <div class="game-showcase__list">
@@ -179,7 +198,9 @@
     'nav.rules': 'Principles',
     'nav.contact': 'Contact',
     'lang.aria': 'Language',
-    'hero.alt': 'NexaEvo logo: a large white N with the word NexaEvo across it',
+    'hero.alt': 'NexaEvo logo: a game controller built from the letters N and E',
+    'hero.replay': 'Replay the NexaEvo controller animation',
+    'hero.scroll': 'Explore our games',
     'hero.title': 'Games won by thinking.',
     'hero.lead': 'NexaEvo is an independent game studio in Ho Chi Minh City.',
     'cta.mail': 'Write to NexaEvo',

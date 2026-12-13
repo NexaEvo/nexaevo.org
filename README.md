@@ -29,6 +29,11 @@ complete and the toggle is hidden.
   playtest (bundle `index-DQCF1wCE.js`, Neo interface, Relief Board, Neo Command
   pieces). Use an image at the same aspect ratio and supply responsive WebPs.
   The one-shot scan stays decorative; the image and links work without it.
+- The homepage controller opening uses the official NexaEvo mark unmodified
+  (`assets/nexaevo-controller.svg`). The SVG overlay aligns to the original
+  viewBox: D-pad, lower face button, upper face button, then a short spark.
+  The sequence is optional and replayable, and never intercepts scrolling.
+  The cue is a normal `#du-an` link with smooth navigation when motion is enabled.
 - Contact: `hphung10499@gmail.com` (mailto) and `0964 013 606`
   (`tel:+84964013606`). Ho Chi Minh City, Vietnam.
 - No invented figures, quotes, logos, team members or awards; no trackers, no

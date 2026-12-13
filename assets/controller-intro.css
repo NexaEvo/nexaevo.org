@@ -1,0 +1,101 @@
+/* Hallmark · NexaEvo controller opening · the actual mark performs the motion. */
+/* Critique: the console stays still; each input lights the exact control it presses. */
+:root {
+  --intro-field: #0c1926;
+  --intro-rule: #29455a;
+  --intro-ink: #e4edf3;
+  --intro-input: #d3fff6;
+  --intro-spark: #ffbf78;
+  --intro-time: 1500ms;
+}
+.controller-intro {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  background: var(--intro-field);
+  color: var(--intro-ink);
+  border: var(--rule-hair) solid var(--intro-rule);
+  border-radius: var(--radius-card);
+  --color-focus: var(--intro-spark);
+}
+.controller-intro__stage {
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(11rem, 33svh, 22rem);
+  padding: var(--space-md);
+  position: relative;
+  isolation: isolate;
+}
+.controller-intro__stage::before,
+.controller-intro__stage::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: min(22%, 200px);
+  border-block-start: 1px solid var(--intro-rule);
+  pointer-events: none;
+}
+.controller-intro__stage::before { inset-inline-start: var(--space-lg); }
+.controller-intro__stage::after { inset-inline-end: var(--space-lg); }
+.controller-intro__play {
+  position: relative;
+  display: block;
+  width: clamp(118px, 23vw, 224px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--radius-control, var(--radius-card));
+}
+.controller-intro__play:not(:disabled) { cursor: pointer; }
+.controller-intro__play:not(:disabled):hover { outline: 1px solid var(--intro-rule); outline-offset: 10px; }
+.controller-intro__play:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 10px; }
+.controller-intro__play > img { display: block; width: 100%; height: auto; }
+.controller-intro__signals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.controller-intro__pad, .controller-intro__key, .controller-intro__sparks { opacity: 0; color: var(--intro-input); }
+.controller-intro__sparks { color: var(--intro-spark); transform-origin: 79% 43%; }
+.controller-intro__cue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  justify-self: center;
+  min-height: 48px;
+  margin-block-end: var(--space-sm);
+  padding: 0 var(--space-md);
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-control, var(--radius-card));
+}
+.controller-intro__cue:hover { text-decoration: underline; text-underline-offset: .25em; }
+.controller-intro__cue:active { color: var(--intro-input); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-controller-intro][data-playing] .controller-intro__play { animation: nexa-handset var(--intro-time) both; }
+  [data-controller-intro][data-playing] .controller-intro__pad { animation: nexa-input var(--intro-time) both; }
+  [data-controller-intro][data-playing] .controller-intro__key--first { animation: nexa-input var(--intro-time) 240ms both; }
+  [data-controller-intro][data-playing] .controller-intro__key--last { animation: nexa-input var(--intro-time) 485ms both; }
+  [data-controller-intro][data-playing] .controller-intro__sparks { animation: nexa-sparks var(--intro-time) both; }
+  @keyframes nexa-handset {
+    0%, 100% { transform: none; }
+    15% { transform: translateY(3px) rotate(-1.6deg) scale(.978); }
+    25% { transform: none; }
+    32% { transform: translateY(3px) rotate(1.3deg) scale(.979); }
+    41% { transform: none; }
+    49% { transform: translateY(3px) scale(.973); }
+    66% { transform: none; }
+  }
+  @keyframes nexa-input {
+    0%, 10%, 28%, 100% { opacity: 0; }
+    15%, 19% { opacity: 1; }
+  }
+  @keyframes nexa-sparks {
+    0%, 47% { opacity: 0; transform: scale(.8); }
+    52% { opacity: 1; }
+    70%, 100% { opacity: 0; transform: scale(1.22); }
+  }
+}
+@media (max-width: 40rem) {
+  .controller-intro__stage::before, .controller-intro__stage::after { inline-size: 15%; }
+}
